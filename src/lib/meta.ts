@@ -83,5 +83,15 @@ export const AI_PAGES = {
   },
 } as const;
 
+// Meta descriptions: whole sentences up to 160 characters (Google cuts longer ones), else cut at a word with an ellipsis.
+export const clip = (text: string, max = 160) => {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  // Last sentence end that fits; a dot inside "v1.9" or "3.5mm" isn't one
+  const end = [...t.matchAll(/[.!?](?=\s)/g)].map((m) => m.index! + 1).filter((i) => i <= max).at(-1);
+  if (end && end >= 80) return t.slice(0, end);
+  return t.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '…';
+};
+
 export const pageTitle = (d: { title: string; device: string; seoTitle?: string }) =>
   d.seoTitle ?? `${d.title}: ${d.device}`;

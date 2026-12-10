@@ -4,7 +4,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectFields from '../../components/ProjectFields.astro';
 import EvidenceTag from '../../components/EvidenceTag.astro';
-import { CATEGORIES, CATEGORY_PAGES, EVIDENCE, SITE, MAINTAINER, pad, pageTitle } from '../../lib/meta';
+import { CATEGORIES, CATEGORY_PAGES, EVIDENCE, SITE, MAINTAINER, pad, pageTitle, clip } from '../../lib/meta';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.id - b.data.id);
@@ -21,7 +21,7 @@ const reviewed = d.reviewed.toISOString().slice(0, 10);
 const summary = (p.body ?? '').trim().split(/\n\s*\n/)[0];
 const url = `${SITE}/p/${p.id}/`;
 const cat = CATEGORY_PAGES[d.category];
-const description = `${summary} AI: ${d.aiRole.split('. ')[0]}. Caveats: ${d.caveats.split('. ')[0]}.`.slice(0, 300);
+const description = clip(summary);
 
 const jsonld = [
   {
