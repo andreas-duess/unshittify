@@ -189,6 +189,7 @@ h3 { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacin
 .legend { margin-top: 32px; border: 1px solid var(--line); padding: 18px; }
 .legend dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 16px; margin: 0 0 14px; font-size: 13.5px; }
 .legend dd { margin: 0; color: var(--dim); }
+.press { margin-top: 32px; }
 .btn {
   display: inline-block; text-decoration: none; font-weight: 500;
   color: var(--bg); background: var(--acc); padding: 10px 16px; border: 1px solid var(--acc);
