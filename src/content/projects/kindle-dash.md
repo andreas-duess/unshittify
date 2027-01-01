@@ -2,7 +2,7 @@
 id: 173
 title: "kindle-dash"
 seoTitle: "kindle-dash: a jailbroken Kindle Scribe as an e-ink home dashboard with Home Assistant lights, calendar, weather and a morning paper"
-device: "Kindle Scribe, jailbroken; a Mac mini running Home Assistant access, the Python server and optional LM Studio"
+device: "Kindle Scribe, jailbroken; a Mac mini running the Python server, with Home Assistant and optionally LM Studio"
 category: home
 ai: "hermes agent (runtime)"
 evidence: experimental
